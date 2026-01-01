@@ -1,0 +1,121 @@
+{{ 'rgb-card.css' | asset_url | stylesheet_tag }}
+{{ 'rgb-card.js' | asset_url | script_tag }}
+
+<section class="rgb-card-section">
+  <div class="rgb-card-wrapper">
+    {% for block in section.blocks %}
+      <div class="rgb-card">
+        <div class="rgb-card-image">
+          {% if block.settings.image != blank %}
+            <img
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              alt="{{ block.settings.title }}"
+              loading="lazy"
+            >
+          {% endif %}
+        </div>
+
+        <div class="rgb-card-content">
+          <div class="grid-with-button">
+            <div class="title-with-rating">
+              {% if block.settings.show_rating %}
+                <div class="rgb-card-rating">
+                  {% for i in (1..5) %}
+                    <span class="star">★</span>
+                  {% endfor %}
+                  <span class="rating-count">(1)</span>
+                </div>
+              {% endif %}
+
+              <h3 class="rgb-card-title">{{ block.settings.title }}</h3>
+              <p>
+                <strong>{{ block.settings.category }}</strong>
+              </p>
+            </div>
+            <div class="grid-button">
+              <button class="rgb-btn-secondary">Add Sample +</button>
+            </div>
+          </div>
+
+          <div class="rgb-card-specs">
+            <p>Width: {{ block.settings.width }} | Thickness: {{ block.settings.thickness }}</p>
+          </div>
+
+          <div class="rgb-card-price">
+            ${{ block.settings.price }}
+            <span class="per">sq ft</span>
+          </div>
+
+          <a href="{{ block.settings.button_link }}" class="rgb-btn-primary"> View Specs & Sample Options </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RGB Card Section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "European Oak"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category",
+          "default": "Hardwood Flooring"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_rating",
+          "label": "Show rating",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "width",
+          "label": "Width",
+          "default": "5\""
+        },
+        {
+          "type": "text",
+          "id": "thickness",
+          "label": "Thickness",
+          "default": "3/8\""
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "4.49"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RGB Card Section",
+      "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }]
+    }
+  ]
+}
+{% endschema %}
